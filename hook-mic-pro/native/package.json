@@ -1,0 +1,14 @@
+{
+  "name": "hookmic-native-host",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "Hook Mic Pro authenticated localhost PCM receiver",
+  "main": "host.js",
+  "scripts": {
+    "start": "node host.js",
+    "test": "node --test ../tests/audio-bridge.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}

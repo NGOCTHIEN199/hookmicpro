@@ -1,0 +1,8 @@
+/.vscode
+/AIS-Tab-Switcher
+/engXnnt
+/gtraffic_ext
+/node_modules
+**/dist*/
+**/build/
+*.exe

@@ -1,0 +1,72 @@
+{
+  "name": "hook-mic-pro",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NGUYEN NGOC THIEN - HOOK MIC PRO desktop audio processor",
+  "author": "NGUYEN NGOC THIEN",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win nsis portable --x64",
+    "test": "node --test tests/audio-engine.test.js tests/audio-bridge.test.js tests/device-manager.test.js electron/tests/native-host-manager.test.js electron/tests/ipc-handlers.test.js electron/tests/preload.test.js electron/tests/startup-logger.test.js"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "ws": "^8.18.0"
+  },
+  "build": {
+    "appId": "com.nguyenngocthien.hookmicpro",
+    "productName": "HOOK MIC PRO",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "audio/**/*",
+      "panel/**/*",
+      "presets/**/*",
+      "assets/icons/**/*",
+      "package.json",
+      "!electron/tests/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "native/host.js",
+        "to": "native/host.js"
+      },
+      {
+        "from": "node_modules/ws",
+        "to": "native/node_modules/ws"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "HOOK MIC PRO SETUP.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "HOOK MIC PRO PORTABLE.exe"
+    }
+  }
+}

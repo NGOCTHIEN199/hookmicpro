@@ -1,0 +1,11 @@
+{
+  "name": "hookmic-native-host",
+  "version": "1.0.0",
+  "description": "Hook Mic Pro native audio relay host",
+  "main": "host.js",
+  "scripts": { "start": "node host.js" },
+  "dependencies": {
+    "naudiodon": "^2.0.3",
+    "ws": "^8.17.0"
+  }
+}

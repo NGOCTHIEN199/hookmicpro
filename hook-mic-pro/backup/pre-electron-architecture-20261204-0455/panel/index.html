@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hook Mic Pro — NGUYEN NGOC THIEN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></symbol>
+  <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+  <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+  <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M2 12h3l3-8 5 16 3-12 3 4h3"/></symbol>
+  <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></symbol>
+  <symbol id="icon-equalizer" viewBox="0 0 24 24"><path d="M4 20V10m0-4V4m8 16v-6m0-4V4m8 16v-3m0-5V4"/><path d="M2 10h4m4 0h4m4 7h4"/></symbol>
+  <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></symbol>
+  <symbol id="icon-device" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20m-8-4 1 4m-6-4-1 4"/></symbol>
+  <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></symbol>
+  <symbol id="icon-activity" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+  <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="icon-volume-x" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></symbol>
+  <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></symbol>
+  <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+  <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v12m5-5-5 5-5-5"/><path d="M4 16v4h16v-4"/></symbol>
+  <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="icon-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-1 14H6L5 6m4 0V4h6v2m-5 4v6m4-6v6"/></symbol>
+</svg>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-logo"><svg class="brand-icon" aria-hidden="true"><use href="#icon-bolt"></use></svg></div>
+    <div class="splash-title">HOOK MIC PRO</div>
+    <div class="splash-sub">NGUYEN NGOC THIEN</div>
+    <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
+    <div class="splash-status" id="splashStatus">Initializing engine...</div>
+  </div>
+</div>
+
+<!-- Snow Canvas -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Toast Container -->
+<div id="toastContainer"></div>
+
+<!-- Main Panel -->
+<div id="panel">
+
+  <!-- Title Bar -->
+  <div id="titleBar">
+    <div class="title-left">
+      <span class="title-icon"><svg class="brand-icon" aria-hidden="true"><use href="#icon-bolt"></use></svg></span>
+      <span class="title-name">HOOK MIC PRO</span>
+      <span class="title-badge" id="engineBadge">OFFLINE</span>
+    </div>
+    <div class="title-controls">
+      <button class="tc-btn" id="btnMinimize" aria-label="Minimize"><svg class="ui-icon" aria-hidden="true"><use href="#icon-minimize"></use></svg></button>
+      <button class="tc-btn danger" id="btnClose" aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+    </div>
+  </div>
+
+  <!-- Tab Bar -->
+  <div id="tabBar">
+    <button class="tab active" data-tab="home"><svg class="ui-icon" aria-hidden="true"><use href="#icon-home"></use></svg> Home</button>
+    <button class="tab" data-tab="microphone"><svg class="ui-icon" aria-hidden="true"><use href="#icon-mic"></use></svg> Mic</button>
+    <button class="tab" data-tab="voiceChanger"><svg class="ui-icon" aria-hidden="true"><use href="#icon-wave"></use></svg> Voice</button>
+    <button class="tab" data-tab="soundboard"><svg class="ui-icon" aria-hidden="true"><use href="#icon-music"></use></svg> Board</button>
+    <button class="tab" data-tab="effects"><svg class="ui-icon" aria-hidden="true"><use href="#icon-sliders"></use></svg> Effects</button>
+    <button class="tab" data-tab="equalizer"><svg class="ui-icon" aria-hidden="true"><use href="#icon-equalizer"></use></svg> EQ</button>
+    <button class="tab" data-tab="presets"><svg class="ui-icon" aria-hidden="true"><use href="#icon-star"></use></svg> Presets</button>
+    <button class="tab" data-tab="hotkeys"><svg class="ui-icon" aria-hidden="true"><use href="#icon-keyboard"></use></svg> Keys</button>
+    <button class="tab" data-tab="devices"><svg class="ui-icon" aria-hidden="true"><use href="#icon-device"></use></svg> Devices</button>
+    <button class="tab" data-tab="audioBridge"><svg class="ui-icon" aria-hidden="true"><use href="#icon-link"></use></svg> Audio Bridge</button>
+    <button class="tab" data-tab="diagnostics"><svg class="ui-icon" aria-hidden="true"><use href="#icon-activity"></use></svg> Diagnostics</button>
+    <button class="tab" data-tab="visualizer"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chart"></use></svg> Visual</button>
+    <button class="tab" data-tab="settings"><svg class="ui-icon" aria-hidden="true"><use href="#icon-settings"></use></svg> Settings</button>
+    <button class="tab" data-tab="about"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg> About</button>
+  </div>
+
+  <!-- Tab Content -->
+  <div id="tabContent">
+
+    <!-- HOME -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="home-grid">
+        <div class="home-status-card">
+          <div class="hsc-title">ENGINE STATUS</div>
+          <div class="hsc-indicator" id="homeEngineIndicator">OFFLINE</div>
+          <button class="btn-primary big" id="homeToggleEngine"><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg> START ENGINE</button>
+        </div>
+        <div class="home-status-card">
+          <div class="hsc-title">INPUT LEVEL</div>
+          <div class="meter-wrap"><div class="meter-bar" id="meterIn"></div></div>
+          <div class="meter-val" id="meterInVal">0%</div>
+        </div>
+        <div class="home-status-card">
+          <div class="hsc-title">OUTPUT LEVEL</div>
+          <div class="meter-wrap"><div class="meter-bar" id="meterOut"></div></div>
+          <div class="meter-val" id="meterOutVal">0%</div>
+        </div>
+        <div class="home-status-card">
+          <div class="hsc-title">ACTIVE VOICE</div>
+          <div class="hsc-voice" id="homeActiveVoice">Original</div>
+        </div>
+        <div class="home-status-card">
+          <div class="hsc-title">VIRTUAL MIC</div>
+          <div class="hsc-vmsg">System-wide virtual microphone</div>
+          <div class="hsc-vmsg-b" id="homeVirtualStatus">No system virtual microphone driver is installed</div>
+        </div>
+        <div class="home-status-card">
+          <div class="hsc-title">QUICK MIC</div>
+          <button class="btn-mute" id="homeMuteBtn"><svg class="ui-icon" id="homeMuteIcon" aria-hidden="true"><use href="#icon-volume-x"></use></svg><span id="homeMuteLabel">MUTE</span></button>
+        </div>
+      </div>
+      <div class="watermark">MADE BY NGUYEN NGOC THIEN</div>
+    </div>
+
+    <!-- MICROPHONE -->
+    <div class="tab-panel" id="tab-microphone">
+      <div class="section-row">
+        <div class="section-col">
+          <div class="section-title">ENGINE CONTROL</div>
+          <button class="btn-primary full" id="micToggleEngine"><svg class="ui-icon" aria-hidden="true"><use href="#icon-play"></use></svg> START ENGINE</button>
+          <div class="prop-row">
+            <label>Device</label>
+            <select id="micDeviceSelect" class="sel"></select>
+          </div>
+          <button class="btn-sec full" id="refreshDevices"><svg class="ui-icon" aria-hidden="true"><use href="#icon-reset"></use></svg> Refresh</button>
+        </div>
+        <div class="section-col">
+          <div class="section-title">MIC SETTINGS</div>
+          <div class="prop-row">
+            <label>Volume / Gain</label>
+            <input type="range" id="micGain" min="0" max="5" step="0.01" value="1">
+            <span class="val" id="micGainVal">1.0x</span>
+          </div>
+          <div class="prop-row">
+            <label>Noise Gate</label>
+            <input type="range" id="micNoiseGate" min="0" max="0.2" step="0.001" value="0.015">
+            <span class="val" id="micNoiseGateVal">0.015</span>
+          </div>
+          <div class="prop-row">
+            <label>Compressor Threshold</label>
+            <input type="range" id="micCompThresh" min="0.1" max="1" step="0.01" value="0.7">
+            <span class="val" id="micCompThreshVal">0.70</span>
+          </div>
+          <div class="prop-row">
+            <label>Compressor Ratio</label>
+            <input type="range" id="micCompRatio" min="1" max="20" step="0.5" value="4">
+            <span class="val" id="micCompRatioVal">4.0:1</span>
+          </div>
+          <div class="toggle-row">
+            <label>Monitor (hear yourself)</label>
+            <label class="switch"><input type="checkbox" id="micMonitor"><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Mute</label>
+            <label class="switch"><input type="checkbox" id="micMute"><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICE CHANGER -->
+    <div class="tab-panel" id="tab-voiceChanger">
+      <div class="section-title">VOICE PRESETS</div>
+      <div class="voice-grid" id="voiceGrid"></div>
+      <div class="section-title" style="margin-top:16px">FINE TUNING</div>
+      <div class="section-row">
+        <div class="section-col">
+          <div class="prop-row">
+            <label>Pitch</label>
+            <input type="range" id="vcPitch" min="0.25" max="4" step="0.01" value="1">
+            <span class="val" id="vcPitchVal">1.00x</span>
+          </div>
+          <div class="prop-row">
+            <label>Formant</label>
+            <input type="range" id="vcFormant" min="0.5" max="2" step="0.01" value="1">
+            <span class="val" id="vcFormantVal">1.00x</span>
+          </div>
+          <div class="prop-row">
+            <label>Wet / Dry</label>
+            <input type="range" id="vcWetDry" min="0" max="1" step="0.01" value="1">
+            <span class="val" id="vcWetDryVal">100%</span>
+          </div>
+        </div>
+        <div class="section-col">
+          <div class="prop-row">
+            <label>Bass Boost (dB)</label>
+            <input type="range" id="vcBassBoost" min="-12" max="15" step="0.5" value="0">
+            <span class="val" id="vcBassBoostVal">0 dB</span>
+          </div>
+          <div class="prop-row">
+            <label>Treble Boost (dB)</label>
+            <input type="range" id="vcTrebleBoost" min="-12" max="12" step="0.5" value="0">
+            <span class="val" id="vcTrebleBoostVal">0 dB</span>
+          </div>
+          <div class="prop-row">
+            <label>Stereo Widener</label>
+            <input type="range" id="vcWidener" min="0" max="1" step="0.01" value="0">
+            <span class="val" id="vcWidenerVal">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOUNDBOARD -->
+    <div class="tab-panel" id="tab-soundboard">
+      <div class="sb-toolbar">
+        <button class="btn-primary" id="sbImport"><svg class="ui-icon" aria-hidden="true"><use href="#icon-folder"></use></svg> Import Sound</button>
+        <input type="file" id="sbFileInput" accept="audio/*" multiple style="display:none">
+        <button class="btn-sec" id="sbStopAll"><svg class="ui-icon" aria-hidden="true"><use href="#icon-stop"></use></svg> Stop All</button>
+        <input type="text" id="sbSearch" placeholder="Search sounds..." class="search-input">
+        <select id="sbCategoryFilter" class="sel">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="sb-grid" id="sbGrid"></div>
+    </div>
+
+    <!-- EFFECTS -->
+    <div class="tab-panel" id="tab-effects">
+      <div class="section-title">AUDIO EFFECTS</div>
+      <div class="effects-grid" id="effectsGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- EQUALIZER -->
+    <div class="tab-panel" id="tab-equalizer">
+      <div class="section-title">10-BAND EQUALIZER</div>
+      <canvas id="eqCanvas" width="800" height="150"></canvas>
+      <div class="eq-bands" id="eqBands"></div>
+      <div class="eq-presets" id="eqPresets">
+        <span>Presets:</span>
+        <button class="btn-xs" data-eq="flat">Flat</button>
+        <button class="btn-xs" data-eq="bass">Bass Boost</button>
+        <button class="btn-xs" data-eq="vocal">Vocal</button>
+        <button class="btn-xs" data-eq="treble">Treble</button>
+        <button class="btn-xs" data-eq="vshaped">V-Shape</button>
+        <button class="btn-xs" data-eq="reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- PRESETS -->
+    <div class="tab-panel" id="tab-presets">
+      <div class="preset-toolbar">
+        <button class="btn-primary" id="presetNew">+ New Preset</button>
+        <button class="btn-sec" id="presetImport"><svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg> Import JSON</button>
+        <button class="btn-sec" id="presetExport"><svg class="ui-icon" aria-hidden="true"><use href="#icon-upload"></use></svg> Export JSON</button>
+        <input type="text" id="presetSearch" placeholder="Search..." class="search-input">
+      </div>
+      <div class="preset-list" id="presetList"></div>
+    </div>
+
+    <!-- HOTKEYS -->
+    <div class="tab-panel" id="tab-hotkeys">
+      <div class="section-title">HOTKEY BINDINGS</div>
+      <div class="hotkey-list" id="hotkeyList"></div>
+    </div>
+
+    <!-- DEVICES -->
+    <div class="tab-panel" id="tab-devices">
+      <div class="section-row">
+        <div class="section-col">
+          <div class="section-title">INPUT DEVICES</div>
+          <div class="device-list" id="inputDeviceList"></div>
+        </div>
+        <div class="section-col">
+          <div class="section-title">OUTPUT DEVICES</div>
+          <div class="device-list" id="outputDeviceList"></div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:16px">VIRTUAL MICROPHONE STATUS</div>
+      <div class="vmguide">
+        <p><strong>Not available in this build.</strong> The current app creates a processed MediaStream inside its own panel, but does not publish it as a Windows recording device.</p>
+        <p class="vmg-note">The Native Host accepts and meters processed PCM only. It is not a Windows virtual microphone driver, and Discord, OBS, Zoom, and other apps cannot select this stream as their microphone.</p>
+      </div>
+    </div>
+
+    <!-- AUDIO BRIDGE -->
+    <div class="tab-panel" id="tab-audioBridge">
+      <div class="section-title">LOCAL NATIVE HOST BRIDGE</div>
+      <div class="vmguide">
+        <p>Connects the processed, interleaved stereo Float32 stream to the local HOOK MIC PRO Native Host. This is a PCM receiver/diagnostic bridge; it does not create a Windows microphone device or play audio through speakers.</p>
+        <p class="vmg-note">Start the Native Host separately, then paste its pairing token printed in the terminal. The token is kept in memory only for this panel session.</p>
+      </div>
+      <div class="bridge-card">
+        <div class="bridge-status-row">
+          <strong>Connection</strong>
+          <span id="bridgeStatus" class="bridge-status disconnected">Disconnected</span>
+        </div>
+        <div class="prop-row">
+          <label for="bridgeToken">Pairing token</label>
+          <input type="password" id="bridgeToken" class="search-input"
+            maxlength="43" autocomplete="off" spellcheck="false"
+            placeholder="43-character token from Native Host">
+        </div>
+        <div class="bridge-actions">
+          <button class="btn-primary" id="bridgeConnect">Connect</button>
+          <button class="btn-sec" id="bridgeDisconnect" disabled>Disconnect</button>
+        </div>
+        <p id="bridgeDetail" class="bridge-detail">Host endpoint: ws://127.0.0.1:9876</p>
+        <div class="bridge-metrics">
+          <div>Sample rate <strong id="bridgeSampleRate">-</strong></div>
+          <div>Channels <strong id="bridgeChannels">-</strong></div>
+          <div>Frames received <strong id="bridgeFrames">0</strong></div>
+          <div>L/R peak <strong id="bridgePeaks">-</strong></div>
+          <div>Dropped frames <strong id="bridgeDropped">0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIAGNOSTICS -->
+    <div class="tab-panel" id="tab-diagnostics">
+      <div class="section-title">LIVE AUDIO DIAGNOSTICS</div>
+      <p class="diag-note">Values below come from the active browser audio graph and Native Host packets. The latency estimate excludes microphone, driver, and operating-system capture latency; it is not end-to-end microphone latency.</p>
+      <div class="diag-actions">
+        <button class="btn-primary" id="diagTestPhysicalMic">Test Physical Mic</button>
+        <button class="btn-sec" id="diagRecordTest" disabled>Record A/B Test</button>
+        <button class="btn-sec" id="diagStopRecordTest" disabled>Stop Recording</button>
+        <button class="btn-sec" id="diagRestartEngine">Restart Audio Engine</button>
+        <button class="btn-sec" id="diagReconnectHost">Reconnect Native Host</button>
+        <button class="btn-sec" id="diagCopyReport">Copy Debug Report</button>
+      </div>
+      <p id="diagTestResult" class="diag-result" role="status">No physical microphone test has been run.</p>
+      <div class="diag-recording">
+        <p>Record up to 10 seconds from the physical microphone and processed output for local comparison. Recording starts only when you press the button; audio stays in this browser tab and is not included in diagnostics.</p>
+        <p id="diagRecordingStatus" class="diag-result" role="status">No A/B recording yet.</p>
+        <div id="diagRecordingPlayback" class="diag-recording-playback" hidden>
+          <label>Original microphone<audio id="diagOriginalPlayback" controls></audio></label>
+          <label>Processed audio<audio id="diagProcessedPlayback" controls></audio></label>
+          <button class="btn-sec" id="diagClearRecording"><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"></use></svg> Clear Recording</button>
+        </div>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card"><span>Microphone permission</span><strong id="diagPermission">Unknown</strong></div>
+        <div class="diag-card"><span>Input device</span><strong id="diagDevice">Not streaming</strong></div>
+        <div class="diag-card"><span>Input track</span><strong id="diagTrackState">Inactive</strong></div>
+        <div class="diag-card"><span>Input sample rate / channels</span><strong id="diagInputFormat">-</strong></div>
+        <div class="diag-card"><span>AudioContext</span><strong id="diagContext">Closed</strong></div>
+        <div class="diag-card"><span>AudioWorklet</span><strong id="diagWorklet">Not loaded</strong></div>
+        <div class="diag-card"><span>Audio Bridge</span><strong id="diagBridge">Disconnected</strong></div>
+        <div class="diag-card"><span>Native Host</span><strong id="diagHost">Not connected</strong></div>
+        <div class="diag-card"><span>Bridge connected / reconnects</span><strong id="diagConnectionTime">- / 0</strong></div>
+      </div>
+
+      <div class="diag-section">
+        <div class="section-title">LEVELS AND PACKET HEALTH</div>
+        <div class="diag-grid">
+          <div class="diag-card"><span>Input peak L / R</span><strong id="diagInputPeak">-</strong></div>
+          <div class="diag-card"><span>Input RMS L / R</span><strong id="diagInputRms">-</strong></div>
+          <div class="diag-card"><span>Output peak L / R</span><strong id="diagOutputPeak">-</strong></div>
+          <div class="diag-card"><span>Output RMS L / R</span><strong id="diagOutputRms">-</strong></div>
+          <div class="diag-card"><span>Clipped input samples (window) / limiter hits</span><strong id="diagClipping">0 / 0</strong></div>
+          <div class="diag-card"><span>Silent input</span><strong id="diagSilence">Not measured</strong></div>
+          <div class="diag-card"><span>Packets sent / received</span><strong id="diagPackets">0 / 0</strong></div>
+          <div class="diag-card"><span>Lost / out-of-order packets</span><strong id="diagLostPackets">0 / 0</strong></div>
+          <div class="diag-card"><span>Dropped packets / frames</span><strong id="diagDropped">0 / 0</strong></div>
+          <div class="diag-card"><span>WebSocket buffer / limit</span><strong id="diagQueue">0 / 131072 bytes</strong></div>
+          <div class="diag-card"><span>Backpressure events</span><strong id="diagBackpressure">0</strong></div>
+          <div class="diag-card"><span>Late packets</span><strong id="diagLatePackets">0</strong></div>
+        </div>
+      </div>
+
+      <div class="diag-section">
+        <div class="section-title">TIMING (ESTIMATES)</div>
+        <div class="diag-grid">
+          <div class="diag-card"><span>Worklet DSP per packet</span><strong id="diagDspTime">-</strong></div>
+          <div class="diag-card"><span>PCM packet packaging</span><strong id="diagPackagingTime">-</strong></div>
+          <div class="diag-card"><span>WebSocket send enqueue (last / avg)</span><strong id="diagSendTime">-</strong></div>
+          <div class="diag-card"><span>Packet-to-Host transport</span><strong id="diagTransportTime">-</strong></div>
+          <div class="diag-card"><span>Packet-to-Host avg / max</span><strong id="diagTransportStats">-</strong></div>
+          <div class="diag-card"><span>Estimated input-window-to-Host</span><strong id="diagInputHostTime">-</strong></div>
+          <div class="diag-card"><span>Timing note</span><strong>Excludes physical capture latency</strong></div>
+        </div>
+      </div>
+
+      <div class="diag-section">
+        <div class="section-title">RECENT ERRORS</div>
+        <pre id="diagErrors" class="diag-errors">No errors recorded.</pre>
+      </div>
+    </div>
+
+    <!-- VISUALIZER -->
+    <div class="tab-panel" id="tab-visualizer">
+      <div class="vis-controls">
+        <button class="btn-xs active" data-mode="spectrum">Spectrum</button>
+        <button class="btn-xs" data-mode="waveform">Waveform</button>
+        <button class="btn-xs" data-mode="bars">Bars</button>
+        <button class="btn-xs" data-mode="circle">Circle</button>
+        <label style="margin-left:12px">Source:</label>
+        <button class="btn-xs" id="visSourceIn">Input</button>
+        <button class="btn-xs active" id="visSourceOut">Output</button>
+      </div>
+      <canvas id="visCanvas" width="900" height="300"></canvas>
+      <div class="vis-meters">
+        <div class="vis-meter-row">
+          <span>IN PEAK</span>
+          <div class="meter-wrap wide"><div class="meter-bar green" id="visMeterIn"></div></div>
+          <span id="visMeterInVal">0 dB</span>
+        </div>
+        <div class="vis-meter-row">
+          <span>OUT PEAK</span>
+          <div class="meter-wrap wide"><div class="meter-bar" id="visMeterOut"></div></div>
+          <span id="visMeterOutVal">0 dB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="section-row">
+        <div class="section-col">
+          <div class="section-title">APPEARANCE</div>
+          <div class="toggle-row">
+            <label>Snow Effect</label>
+            <label class="switch"><input type="checkbox" id="settSnow" checked><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Rainbow Border</label>
+            <label class="switch"><input type="checkbox" id="settRainbow" checked><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Glow Effects</label>
+            <label class="switch"><input type="checkbox" id="settGlow" checked><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Animations</label>
+            <label class="switch"><input type="checkbox" id="settAnim" checked><span class="slider"></span></label>
+          </div>
+        </div>
+        <div class="section-col">
+          <div class="section-title">AUDIO QUALITY</div>
+          <div class="toggle-row">
+            <label>Performance Mode (Low CPU)</label>
+            <label class="switch"><input type="checkbox" id="settPerf"><span class="slider"></span></label>
+          </div>
+          <div class="toggle-row">
+            <label>Low Latency Mode</label>
+            <label class="switch"><input type="checkbox" id="settLatency"><span class="slider"></span></label>
+          </div>
+          <div class="section-title" style="margin-top:16px">DATA</div>
+          <button class="btn-sec full" id="settExport"><svg class="ui-icon" aria-hidden="true"><use href="#icon-upload"></use></svg> Export Settings</button>
+          <button class="btn-sec full" id="settImport"><svg class="ui-icon" aria-hidden="true"><use href="#icon-download"></use></svg> Import Settings</button>
+          <button class="btn-danger full" id="settReset"><svg class="ui-icon" aria-hidden="true"><use href="#icon-reset"></use></svg> Reset All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="tab-panel" id="tab-about">
+      <div class="about-box">
+        <div class="about-logo"><svg class="brand-icon" aria-hidden="true"><use href="#icon-bolt"></use></svg></div>
+        <div class="about-title">HOOK MIC PRO</div>
+        <div class="about-ver">Version 1.0.0</div>
+        <div class="about-author">MADE BY NGUYEN NGOC THIEN</div>
+        <div class="about-desc">
+          Professional real-time audio engine and voice changer.<br>
+          Built with Web Audio API, AudioWorklet, and Chrome Extension APIs.<br>
+          Includes a local microphone processing prototype, voice preset UI, soundboard, 10-band EQ, effects, pitch shifting, and approximate formant-envelope processing. A system virtual microphone is not implemented in this build.
+        </div>
+        <div class="about-tech">
+          AudioWorklet, WebRTC, MediaStream, Chrome MV3
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tabContent -->
+</div><!-- /panel -->
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
